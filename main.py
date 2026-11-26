@@ -11,7 +11,9 @@ password = input ("Enter your password: ")
 for user in users["users"]:
     if username == user["username"] and password == user["password"]:
         if user["role"] == "admin":
-            print("Welcome admin")
+            update = lostandfound.Update_Item_Status()
+            print(update)
+            break
         else:
             print("Welcome to Lost and Found\n1.to report a lost item\n2.to exit")
             while user["role"] == "user":
@@ -22,7 +24,10 @@ for user in users["users"]:
                         item_name = input("Please enter item name: ")
                         item_description = input("Please enter item description: ")
                         item_location = input("Please enter item location: ")
-                        report = lostandfound.Report_Item(item_name, item_description, item_location)
+                        report = lostandfound.Report_Item(
+                                                            item_name.lower()
+                                                          , item_description.lower()
+                                                          , item_location.lower())
                         print(report)
 
                     case 2:
