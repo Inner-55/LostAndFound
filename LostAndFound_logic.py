@@ -2,9 +2,13 @@ import datetime as dt
 import json
 import os
 
-items = []
-i = 0
+if os.path.exists("Items.json"):
+    with open("Items.json", "r") as file:
+        items = json.load(file)
+else:
+    items = []
 
+i = max([item["id"] for item in items], default=0)
 
 def Report_Item (name,description,location):
     global i
