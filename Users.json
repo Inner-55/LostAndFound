@@ -9,11 +9,6 @@
             "username": "mohammed",
             "password": "m0h@mm9d",
             "role": "user"
-        },
-        {
-            "username": "test",
-            "password": "test",
-            "role": "user"
         }
     ]
 }

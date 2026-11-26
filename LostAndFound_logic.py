@@ -24,21 +24,19 @@ def Report_Item (name,description,location):
             json.dump(items, file, indent=4)
         return "Item Reported Successfully Thank You <3"
 
-def Update_Item_Status ():
+def Update_Item_Status (selected_item):
     with open("Items.json", "r") as file:
         json_data = json.load(file)
 
     for item in json_data:
         print(f'{item["id"]} : {item["name"]}')
 
-    selected_item = int(input("Please enter the item ID you want to update: "))
-
     for item in json_data:
         if selected_item == item["id"]:
             item["found"] = True
 
             with open("Items.json", "w") as file:
-                json.dump(json_data, file, indent=4)
+                json.dump({json_data}, file, indent=4)
 
             return "Item status updated successfully!"
 

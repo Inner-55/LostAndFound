@@ -11,7 +11,8 @@ password = input ("Enter your password: ")
 for user in users["users"]:
     if username == user["username"] and password == user["password"]:
         if user["role"] == "admin":
-            update = lostandfound.Update_Item_Status()
+            selected_item = int(input("Please enter the item ID you want to update: "))
+            update = lostandfound.Update_Item_Status(selected_item)
             print(update)
             break
         else:
