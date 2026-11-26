@@ -35,5 +35,3 @@ for user in users["users"]:
                         break
                     case _:
                         print("invalid input Please enter your choice")
-else:
-    print("You dont have an account with this program")
